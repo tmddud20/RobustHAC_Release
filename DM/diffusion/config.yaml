@@ -1,0 +1,30 @@
+global:
+  pretrained_model_name_or_path: /path/to/user/pix2gestalt_ckpt
+  output_dir: "../checkpoints"
+  exp_name: "26tip_rgb_final"
+  seed: 2434
+
+dataset:
+  train_data_dir: /path/to/user/HITL_AHP_dataset
+  dataloader_num_workers: 4
+  resolution: 512
+  gt_modal_ratio: 0.75
+
+training:
+  train_batch_size: 14
+  num_train_epochs: 30
+  checkpointing_steps: 2500
+
+network:
+  drop_prob: 0.05
+  guidance_scale: 2 
+  conditioning_scale: 1.0
+  conditioning_channels: 2
+
+optimizer:
+  lr: 5e-6
+  lr_controlnet: 5e-5
+  lr_scheduler: "constant_with_warmup"
+  
+misc:
+  report_to: "wandb"

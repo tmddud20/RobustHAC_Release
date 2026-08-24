@@ -1,0 +1,58 @@
+model:
+  exp_name: 26tip_rgb_refine_final
+  algo: AWSDM
+  task: rgb_refine
+
+  ## train
+  total_iter: 10000
+  lr_steps: []
+  lr_mults: []
+  lr: 0.00005
+  weight_decay: 0.0001
+  optim: Adam
+  warmup_lr: []
+  warmup_steps: []
+  use_mask_aug: False
+
+  ## dense body-structure heatmap
+  use_vis_uncertainty: False
+  default_radius: 8
+  sub_joint: 9
+
+  ## diffusion prior
+  use_diffusion_prior: False
+  prior_img_res: 256
+  timestep: 41
+  dm_ckpt: /home/cvlab/projects/foundation_ckpt/epoch=000005.ckpt
+  # dm_ckpt: /path/to/user/pix2gestalt_ckpt
+  dm_config: pix2gestalt/pix2gestalt/configs/sd-finetune-pix2gestalt-c_concat-256.yaml
+
+  ## U-Net
+  backbone_arch: unet2sdm5skip
+  backbone_param:
+    in_channels: 11
+    w: 2
+    n_classes: 3
+
+data:
+  dataset: AHP
+  trainval_dataset: RGBRefDataset
+  train_root_dir: /path/to/user/HITL_AHP_dataset
+
+  batch_size: 32
+  workers: 4
+  enlarge_box: 2.0
+
+trainer:
+  initial_val: False
+  val_freq: 200000
+  val_iter: 10
+  print_freq: 100
+  save_freq: 1000
+  loss_record:
+    - L_vis_off
+    - L_invis
+    - L_edge
+    - L_reg
+    - L_gan
+    - L_total
