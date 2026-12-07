@@ -1,0 +1,53 @@
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+pytorch_model*.bin
+diffusion_pytorch_model*.bin
+
+# Training logs and generated results
+*.log
+logs/
+events/
+events.out.tfevents.*
+wandb/
+/unet/experiments/**/images/
+/DM/output/
+/unet/output/
+/output/
+
+# Downloaded datasets and archives
+/data/
+/datasets/
+/Dataset/
+/HITL_AHP_dataset/
+/HITL-AHP/
+/AHP_test_dataset/
+/AHP_syn_val_dataset/
+/itw_dataset/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Downloaded external libraries (keep the bundled unet/pix2gestalt code)
+/CLIP/
+/external/
+/third_party/
+
+# Keep demo inputs and publication assets available for version control.
+!/demo/
+!/demo/**
+!/assets/
+!/assets/**

@@ -1,0 +1,55 @@
+model:
+  exp_name: mask_completion
+  algo: AWSDM
+  task: mask_completion
+
+  ## train
+  total_iter: 12000
+  lr_steps: []
+  lr_mults: []
+  lr: 0.0005
+  weight_decay: 0.0001
+  optim: SGD
+  warmup_lr: []
+  warmup_steps: []
+  use_mask_aug: True
+
+  ## dense body-structure heatmap
+  use_vis_uncertainty: True
+  default_radius: 8
+  sub_joint: 9
+
+  ## diffusion prior
+  use_diffusion_prior: True
+  prior_img_res: 256
+  timestep: 41
+  dm_ckpt: /path/to/user/pix2gestalt_ckpt
+  dm_config: pix2gestalt/pix2gestalt/configs/sd-finetune-pix2gestalt-c_concat-256.yaml
+
+  ## U-Net
+  backbone_arch: unet2sdm5skip
+  backbone_param:
+    in_channels: 2
+    w: 2
+    n_classes: 2
+
+data:
+  dataset: AHP
+  trainval_dataset: MaskComDataset
+  train_root_dir: /path/to/user/HITL_AHP_dataset
+
+  batch_size: 16
+  workers: 4
+  enlarge_box: 3.0
+
+trainer:
+  initial_val: False
+  val_freq: 200000
+  val_iter: 10
+  print_freq: 100
+  save_freq: 1000
+  loss_record:
+  - L_vis
+  - L_invis
+  - L_bound
+  - L_total
